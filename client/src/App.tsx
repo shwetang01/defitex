@@ -1,6 +1,16 @@
-import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { apiRequest } from './lib/api';
+import * as React from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { ToastProvider } from '@/components/ui/toast';
+import { AppLayout } from '@/components/layout/AppLayout';
+import { LoginPage } from '@/pages/LoginPage';
+import { DashboardPage } from '@/pages/DashboardPage';
+import { JobsPage } from '@/pages/JobsPage';
+import { CandidatesPage } from '@/pages/CandidatesPage';
+import { PipelinePage } from '@/pages/PipelinePage';
+import { AuditHistoryPage } from '@/pages/AuditHistoryPage';
+import { ComingSoonPage } from '@/pages/ComingSoonPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -11,63 +21,80 @@ const queryClient = new QueryClient({
   },
 });
 
-interface HealthStatus {
-  status: string;
-  service: string;
-  database: string;
-  uptimeSeconds: number;
-  timestamp: string;
-}
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { user, isLoading } = useAuth();
 
-function StatusShell() {
-  const { data, isLoading, isError, error } = useQuery({
-    queryKey: ['health'],
-    queryFn: () => apiRequest<HealthStatus>('/api/health'),
-  });
-
-  return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6">
-      <div className="w-full max-w-lg rounded-lg border bg-card p-6 shadow-sm space-y-4">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">RecruitFlow AI</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Phase 1 foundation ready — full-stack workspace & API health check.
-          </p>
-        </div>
-        <div className="rounded-md border bg-muted/40 p-4 text-sm">
-          {isLoading && <p className="text-muted-foreground">Checking API health...</p>}
-          {isError && (
-            <p className="text-destructive">
-              API unreachable: {error instanceof Error ? error.message : 'Unknown error'}
-            </p>
-          )}
-          {data && (
-            <div className="space-y-1">
-              <p>
-                <span className="font-medium">Service:</span> {data.service}
-              </p>
-              <p>
-                <span className="font-medium">Status:</span> {data.status}
-              </p>
-              <p>
-                <span className="font-medium">Database:</span> {data.database}
-              </p>
-            </div>
-          )}
-        </div>
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-sm text-muted-foreground">
+        Loading workspace...
       </div>
-    </div>
-  );
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
 }
 
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="*" element={<StatusShell />} />
-        </Routes>
-      </BrowserRouter>
+      <ToastProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route
+                element={
+                  <ProtectedRoute>
+                    <AppLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route path="/" element={<DashboardPage />} />
+                <Route path="/jobs" element={<JobsPage />} />
+                <Route path="/candidates" element={<CandidatesPage />} />
+                <Route path="/pipeline" element={<PipelinePage />} />
+                <Route
+                  path="/import"
+                  element={
+                    <ComingSoonPage
+                      title="CSV Import"
+                      description="Upload, clean, validate, and preview messy candidate spreadsheets."
+                      phase="Scheduled for Phase 4"
+                    />
+                  }
+                />
+                <Route
+                  path="/knowledge-base"
+                  element={
+                    <ComingSoonPage
+                      title="Knowledge Base"
+                      description="Upload recruitment policy documents for grounded RAG search."
+                      phase="Scheduled for Phase 5"
+                    />
+                  }
+                />
+                <Route
+                  path="/assistant"
+                  element={
+                    <ComingSoonPage
+                      title="AI Assistant"
+                      description="Ask grounded questions and approve safe candidate updates."
+                      phase="Scheduled for Phases 6–7"
+                    />
+                  }
+                />
+                <Route path="/audit" element={<AuditHistoryPage />} />
+              </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </ToastProvider>
     </QueryClientProvider>
   );
 }

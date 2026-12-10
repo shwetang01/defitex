@@ -9,6 +9,9 @@ import { healthRouter } from './routes/health.routes.js';
 import { authRouter } from './routes/auth.routes.js';
 import { usersRouter } from './routes/users.routes.js';
 import { auditRouter } from './routes/audit.routes.js';
+import { dashboardRouter } from './routes/dashboard.routes.js';
+import { jobsRouter } from './routes/jobs.routes.js';
+import { candidatesRouter } from './routes/candidates.routes.js';
 import { sendError } from './utils/apiResponse.js';
 
 export function createApp(): express.Express {
@@ -48,6 +51,9 @@ export function createApp(): express.Express {
   app.use('/api/auth', authRouter);
   app.use('/api/users', usersRouter);
   app.use('/api/audit', auditRouter);
+  app.use('/api/dashboard', dashboardRouter);
+  app.use('/api/jobs', jobsRouter);
+  app.use('/api/candidates', candidatesRouter);
 
   app.use((_req, res) => {
     return sendError(res, 404, 'NOT_FOUND', 'The requested endpoint does not exist.');

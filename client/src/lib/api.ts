@@ -16,7 +16,10 @@ export class ApiClientError extends Error {
   }
 }
 
-export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function apiRequestWithMeta<T, M = Record<string, unknown>>(
+  path: string,
+  init: RequestInit = {},
+): Promise<{ data: T; meta?: M }> {
   const headers = new Headers(init.headers);
   if (!(init.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
@@ -37,5 +40,10 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     throw new ApiClientError(response.status, errorInfo.code, errorInfo.message, errorInfo.details);
   }
 
-  return payload.data;
+  return { data: payload.data, meta: payload.meta as M | undefined };
+}
+
+export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const result = await apiRequestWithMeta<T>(path, init);
+  return result.data;
 }
