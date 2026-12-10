@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import {
   Bot,
@@ -110,6 +110,11 @@ export function AssistantPage() {
   const [messages, setMessages] = React.useState<ChatMessageItem[]>([]);
   const [selectedCitation, setSelectedCitation] = React.useState<CitationSource | null>(null);
 
+  const pendingActionsQuery = useQuery({
+    queryKey: ['pending-actions'],
+    queryFn: () => apiRequest<PendingActionRecord[]>('/api/actions?status=PENDING'),
+  });
+
   const chatMutation = useMutation({
     mutationFn: (payload: {
       message: string;
@@ -133,6 +138,7 @@ export function AssistantPage() {
           latencyMs: res.latencyMs,
         },
       ]);
+      void queryClient.invalidateQueries({ queryKey: ['pending-actions'] });
     },
     onError: (err) => {
       toast({
@@ -164,6 +170,7 @@ export function AssistantPage() {
       void queryClient.invalidateQueries({ queryKey: ['candidates'] });
       void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       void queryClient.invalidateQueries({ queryKey: ['audit'] });
+      void queryClient.invalidateQueries({ queryKey: ['pending-actions'] });
     },
     onError: (err) => {
       toast({
@@ -419,68 +426,135 @@ export function AssistantPage() {
           </Card>
         </div>
 
-        <Card className="h-fit">
-          <CardContent className="p-5 space-y-3">
-            <h2 className="text-sm font-semibold">Source Inspector</h2>
-            {selectedCitation ? (
-              <div className="space-y-3 text-xs">
-                <div className="flex items-center justify-between">
-                  <Badge variant="outline" className="uppercase">
-                    {selectedCitation.type}
-                  </Badge>
-                  <span className="font-mono text-[10px] text-muted-foreground">
-                    {selectedCitation.sourceId}
-                  </span>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold">{selectedCitation.title}</p>
-                  {selectedCitation.subtitle && (
-                    <p className="text-muted-foreground">{selectedCitation.subtitle}</p>
+        <div className="space-y-4">
+          <Card className="h-fit">
+            <CardContent className="p-5 space-y-3">
+              <h2 className="text-sm font-semibold">Source Inspector</h2>
+              {selectedCitation ? (
+                <div className="space-y-3 text-xs">
+                  <div className="flex items-center justify-between">
+                    <Badge variant="outline" className="uppercase">
+                      {selectedCitation.type}
+                    </Badge>
+                    <span className="font-mono text-[10px] text-muted-foreground">
+                      {selectedCitation.sourceId}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold">{selectedCitation.title}</p>
+                    {selectedCitation.subtitle && (
+                      <p className="text-muted-foreground">{selectedCitation.subtitle}</p>
+                    )}
+                  </div>
+                  {selectedCitation.metadata.pageNumber !== undefined &&
+                    selectedCitation.metadata.pageNumber !== null && (
+                      <p>
+                        <span className="font-medium">Page:</span>{' '}
+                        {selectedCitation.metadata.pageNumber}
+                      </p>
+                    )}
+                  <div className="rounded-md border bg-muted/30 p-3 whitespace-pre-wrap text-muted-foreground">
+                    {selectedCitation.excerpt}
+                  </div>
+                  {selectedCitation.type === 'candidate' && (
+                    <Link
+                      to="/candidates"
+                      className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                    >
+                      Open Candidates <ExternalLink className="h-3 w-3" />
+                    </Link>
+                  )}
+                  {selectedCitation.type === 'job' && (
+                    <Link
+                      to="/jobs"
+                      className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                    >
+                      Open Jobs <ExternalLink className="h-3 w-3" />
+                    </Link>
+                  )}
+                  {selectedCitation.type === 'policy' && (
+                    <Link
+                      to="/knowledge-base"
+                      className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                    >
+                      Open Knowledge Base <ExternalLink className="h-3 w-3" />
+                    </Link>
                   )}
                 </div>
-                {selectedCitation.metadata.pageNumber !== undefined &&
-                  selectedCitation.metadata.pageNumber !== null && (
-                    <p>
-                      <span className="font-medium">Page:</span>{' '}
-                      {selectedCitation.metadata.pageNumber}
-                    </p>
-                  )}
-                <div className="rounded-md border bg-muted/30 p-3 whitespace-pre-wrap text-muted-foreground">
-                  {selectedCitation.excerpt}
-                </div>
-                {selectedCitation.type === 'candidate' && (
-                  <Link
-                    to="/candidates"
-                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-                  >
-                    Open Candidates <ExternalLink className="h-3 w-3" />
-                  </Link>
-                )}
-                {selectedCitation.type === 'job' && (
-                  <Link
-                    to="/jobs"
-                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-                  >
-                    Open Jobs <ExternalLink className="h-3 w-3" />
-                  </Link>
-                )}
-                {selectedCitation.type === 'policy' && (
-                  <Link
-                    to="/knowledge-base"
-                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-                  >
-                    Open Knowledge Base <ExternalLink className="h-3 w-3" />
-                  </Link>
-                )}
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  Click any citation card beneath an AI response to inspect the exact database
+                  record or policy excerpt.
+                </p>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card className="h-fit">
+            <CardContent className="p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-semibold">Pending Approvals</h2>
+                <Badge variant="outline">{pendingActionsQuery.data?.length ?? 0}</Badge>
               </div>
-            ) : (
-              <p className="text-xs text-muted-foreground">
-                Click any citation card beneath an AI response to inspect the exact database record
-                or policy excerpt.
-              </p>
-            )}
-          </CardContent>
-        </Card>
+              {pendingActionsQuery.data && pendingActionsQuery.data.length > 0 ? (
+                <div className="space-y-2.5">
+                  {pendingActionsQuery.data.map((pa) => (
+                    <div
+                      key={pa.actionId}
+                      className="rounded-md border border-amber-200 bg-amber-50/40 p-3 text-xs space-y-2"
+                    >
+                      <div>
+                        <p className="font-medium">{pa.candidateName}</p>
+                        <p className="text-muted-foreground">
+                          {pa.actionType === 'STAGE_CHANGE'
+                            ? `${String(pa.previousValue.stage)} → ${String(pa.proposedValue.stage)}`
+                            : 'Update candidate notes'}
+                        </p>
+                      </div>
+                      {canWrite && (
+                        <div className="flex gap-1.5">
+                          <Button
+                            type="button"
+                            size="sm"
+                            className="h-7 px-2 text-[11px]"
+                            disabled={actionDecisionMutation.isPending}
+                            onClick={() =>
+                              actionDecisionMutation.mutate({
+                                actionId: pa.actionId,
+                                decision: 'approve',
+                              })
+                            }
+                          >
+                            Approve
+                          </Button>
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            className="h-7 px-2 text-[11px]"
+                            disabled={actionDecisionMutation.isPending}
+                            onClick={() =>
+                              actionDecisionMutation.mutate({
+                                actionId: pa.actionId,
+                                decision: 'reject',
+                              })
+                            }
+                          >
+                            Reject
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  No pending AI action proposals waiting for confirmation.
+                </p>
+              )}
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );

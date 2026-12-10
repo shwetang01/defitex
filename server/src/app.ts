@@ -15,6 +15,7 @@ import { candidatesRouter } from './routes/candidates.routes.js';
 import { csvImportRouter } from './routes/csvImport.routes.js';
 import { documentsRouter } from './routes/documents.routes.js';
 import { chatRouter } from './routes/chat.routes.js';
+import { actionsRouter } from './routes/actions.routes.js';
 import { sendError } from './utils/apiResponse.js';
 
 export function createApp(): express.Express {
@@ -60,6 +61,7 @@ export function createApp(): express.Express {
   app.use('/api/import/csv', csvImportRouter);
   app.use('/api/documents', documentsRouter);
   app.use('/api/chat', chatRouter);
+  app.use('/api/actions', actionsRouter);
 
   app.use((_req, res) => {
     return sendError(res, 404, 'NOT_FOUND', 'The requested endpoint does not exist.');
