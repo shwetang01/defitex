@@ -1,4 +1,5 @@
 import type { Request, Response } from 'express';
+import mongoose from 'mongoose';
 import { UserModel } from '../models/user.model.js';
 import { hashPassword } from '../services/auth.service.js';
 import { recordAuditLog } from '../services/audit.service.js';
@@ -9,7 +10,9 @@ import { createUserSchema, updateUserRoleSchema } from '../validators/auth.valid
 export async function listUsers(req: Request, res: Response): Promise<void> {
   // ADMIN sees all users; RECRUITER/VIEWER only need basic recruiter list if needed or restricted
   if (req.user?.role !== 'ADMIN') {
-    const recruiters = await UserModel.find({ role: { $in: ['ADMIN', 'RECRUITER'] } })
+    const recruiters = await UserModel.find({
+      role: mongoose.trusted({ $in: ['ADMIN', 'RECRUITER'] }),
+    })
       .select('name email role')
       .sort({ name: 1 })
       .lean();

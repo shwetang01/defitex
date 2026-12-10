@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { Types } from 'mongoose';
+import mongoose, { Types } from 'mongoose';
 import { CandidateModel } from '../models/candidate.model.js';
 import { JobModel } from '../models/job.model.js';
 import { recordAuditLog } from '../services/audit.service.js';
@@ -87,7 +87,7 @@ export async function listCandidates(req: Request, res: Response): Promise<void>
     filter.stage = query.stage;
   }
   if (query.noticePeriodMax !== undefined) {
-    filter.noticePeriodDays = { $ne: null, $lte: query.noticePeriodMax };
+    filter.noticePeriodDays = mongoose.trusted({ $ne: null, $lte: query.noticePeriodMax });
   }
   if (query.skill) {
     filter.skills = new RegExp(escapeRegex(query.skill), 'i');

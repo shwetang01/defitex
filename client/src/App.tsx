@@ -11,6 +11,7 @@ import { CandidatesPage } from '@/pages/CandidatesPage';
 import { PipelinePage } from '@/pages/PipelinePage';
 import { AuditHistoryPage } from '@/pages/AuditHistoryPage';
 import { CsvImportPage } from '@/pages/CsvImportPage';
+import { KnowledgeBasePage } from '@/pages/KnowledgeBasePage';
 import { ComingSoonPage } from '@/pages/ComingSoonPage';
 
 const queryClient = new QueryClient({
@@ -60,16 +61,7 @@ export function App() {
                 <Route path="/candidates" element={<CandidatesPage />} />
                 <Route path="/pipeline" element={<PipelinePage />} />
                 <Route path="/import" element={<CsvImportPage />} />
-                <Route
-                  path="/knowledge-base"
-                  element={
-                    <ComingSoonPage
-                      title="Knowledge Base"
-                      description="Upload recruitment policy documents for grounded RAG search."
-                      phase="Scheduled for Phase 5"
-                    />
-                  }
-                />
+                <Route path="/knowledge-base" element={<KnowledgeBasePage />} />
                 <Route
                   path="/assistant"
                   element={

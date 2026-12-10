@@ -1,0 +1,29 @@
+DEMO RECRUITMENT POLICY (FICTIONAL — NOT AN ACTUAL DEFITEX POLICY)
+Document Version: 2026.1 (Demo Fixture for RecruitFlow AI)
+
+1. Notice-Period Eligibility
+For priority engineering and operations roles, candidates must be available to join within 15 days (notice period of 0 to 15 days).
+Candidates with a notice period between 16 and 30 days are eligible only with written Hiring Manager sign-off prior to scheduling final interviews.
+Candidates with a notice period exceeding 30 days require VP Engineering approval before moving to the OFFER stage.
+
+2. Interview Requirements
+Every technical candidate must complete at least two structured technical interviews (one coding/problem-solving round and one system or API design round) plus one Hiring Manager cultural alignment round before receiving an offer.
+Interviewers must submit written evaluation notes within 24 hours of each interview round.
+
+3. Hiring-Stage Rules
+All candidates enter the pipeline at the APPLIED stage.
+Allowed forward progression is strictly sequential: APPLIED -> SCREENING -> INTERVIEW -> OFFER -> HIRED.
+Skipping intermediate stages is prohibited. Candidates may be moved to REJECTED from any active stage, and previously rejected candidates may re-enter only at APPLIED.
+Automated AI assistants may propose stage transitions, but a human recruiter or administrator must explicitly approve every change.
+
+4. Offer Approval Process
+Before an offer letter is issued (moving a candidate from INTERVIEW to OFFER), compensation bands and start dates must be reviewed and signed off by both the Assigned Recruiter and the Department Head or HR Lead.
+Verbal offers must never be extended prior to formal offer approval in the system.
+
+5. Required Candidate Documentation
+Before issuing a formal offer, the following documents must be collected and verified:
+- Updated resume or CV matching interview records.
+- Valid government-issued photo identification (e.g., Passport, Aadhaar, or Driving License).
+- Last 3 months of salary slips or current compensation breakdown (for experienced hires).
+- Relieving letter or resignation acceptance from the current employer (prior to final onboarding).
+- Signed background verification consent form.

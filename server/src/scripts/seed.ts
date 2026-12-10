@@ -1,9 +1,15 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import { connectDatabase, disconnectDatabase } from '../config/db.js';
 import { env } from '../config/env.js';
 import { UserModel } from '../models/user.model.js';
 import { JobModel } from '../models/job.model.js';
 import { CandidateModel } from '../models/candidate.model.js';
+import { PolicyDocumentModel } from '../models/document.model.js';
+import { DocumentChunkModel } from '../models/documentChunk.model.js';
 import { hashPassword } from '../services/auth.service.js';
+import { parseUploadedDocument } from '../services/documentParser.service.js';
+import { chunkDocumentPages } from '../services/documentRetrieval.service.js';
 import { logger } from '../utils/logger.js';
 
 export async function runSeed(): Promise<void> {
@@ -187,6 +193,40 @@ export async function runSeed(): Promise<void> {
         version: 1,
       },
     ]);
+  }
+
+  const existingDocs = await PolicyDocumentModel.countDocuments();
+  if (existingDocs === 0) {
+    const demoPath = path.resolve(process.cwd(), '../fixtures/demo-recruitment-policy.txt');
+    const buffer = await fs.readFile(demoPath);
+    const parsed = await parseUploadedDocument(buffer, 'demo-recruitment-policy.txt', 'text/plain');
+    const chunks = chunkDocumentPages(parsed.pages);
+    const adminId = userMap.get('admin@recruitflow.demo')!;
+
+    const doc = await PolicyDocumentModel.create({
+      title: 'Demo Recruitment Policy (Fictional)',
+      originalName: 'demo-recruitment-policy.txt',
+      mimeType: 'text/plain',
+      sizeBytes: buffer.length,
+      pageCount: parsed.pageCount,
+      chunkCount: chunks.length,
+      uploadedBy: adminId,
+      allowedRoles: ['ADMIN', 'RECRUITER', 'VIEWER'],
+      isDemo: true,
+    });
+
+    await DocumentChunkModel.insertMany(
+      chunks.map((c) => ({
+        documentId: doc._id,
+        documentName: doc.title,
+        chunkIndex: c.chunkIndex,
+        heading: c.heading,
+        pageNumber: c.pageNumber,
+        content: c.content,
+        keywords: c.keywords,
+        uploadedBy: adminId,
+      })),
+    );
   }
 
   logger.info('Development seed completed successfully');
