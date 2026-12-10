@@ -58,6 +58,6 @@ Reviewed sources:
 - [x] **Phase 5**: Document upload and RAG knowledge base
 - [x] **Phase 6**: Agentic AI chatbot with Groq native tool calling & citations
 - [x] **Phase 7**: Safe actions, pending actions, atomic approval & audit logging
-- [ ] **Phase 8**: AI security and application hardening (OWASP)
+- [x] **Phase 8**: AI security and application hardening (OWASP)
 - [ ] **Phase 9**: Automated unit/integration tests and AI evaluation suite
 - [ ] **Phase 10**: Final UI review, deployment configs, README & Interview Guide
