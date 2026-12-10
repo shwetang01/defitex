@@ -52,7 +52,7 @@ Reviewed sources:
 
 - [x] **Phase 0**: Research assignment, inspect workspace, verify tools, create `IMPLEMENTATION_PLAN.md`
 - [x] **Phase 1**: Project setup and monorepo architecture
-- [ ] **Phase 2**: Database design, authentication, RBAC, and seed script
+- [x] **Phase 2**: Database design, authentication, RBAC, and seed script
 - [ ] **Phase 3**: Recruitment dashboard and CRUD UI
 - [ ] **Phase 4**: Messy CSV import and data cleaning pipeline
 - [ ] **Phase 5**: Document upload and RAG knowledge base

@@ -6,6 +6,9 @@ import { env } from './config/env.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { healthRouter } from './routes/health.routes.js';
+import { authRouter } from './routes/auth.routes.js';
+import { usersRouter } from './routes/users.routes.js';
+import { auditRouter } from './routes/audit.routes.js';
 import { sendError } from './utils/apiResponse.js';
 
 export function createApp(): express.Express {
@@ -42,6 +45,9 @@ export function createApp(): express.Express {
   app.use(requestLogger);
 
   app.use('/api/health', healthRouter);
+  app.use('/api/auth', authRouter);
+  app.use('/api/users', usersRouter);
+  app.use('/api/audit', auditRouter);
 
   app.use((_req, res) => {
     return sendError(res, 404, 'NOT_FOUND', 'The requested endpoint does not exist.');
