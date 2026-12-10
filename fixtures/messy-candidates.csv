@@ -1,0 +1,14 @@
+Candidate Name,Email Address,Phone No.,Job Title,Skill Set,Exp (Years),Notice Period,Current Stage,Comments
+"  aArAv   mEhTa  ","  AARAV.MEHTA@Example.COM ",+91 98111 22334,Backend Developer,"nodejs, typescript, mongodb, express",3.5,15 days,screening,"Strong API skills, available in 15 days"
+"  nEhA  kApOoR  ",neha.kapoor@example.com,(011) 4567-8910,Frontend Engineer (React + TypeScript),"React, ts, Tailwind CSS",2,Immediate,tech interview,"Fast learner, immediate joiner"
+,,,,,
+"  Priya   Verma ",priya.verma@example.com,9810011223,Frontend Engineer (React + TypeScript),"react, typescript",3,10 days,applied,"Duplicate of seeded Priya Verma for same job"
+"  aarav mehta ",aarav.mehta@example.com,9811122334,Backend Developer,"Node.js, MongoDB",3.5,15 days,screening,"Duplicate row inside same CSV"
+"  Vikramaditya Rao ",vikram.rao-invalid-email,9876543210,Backend Developer,"Java, Spring",4,1 month,applied,"Invalid email address test"
+,missing.name@example.com,9876500001,Backend Developer,"Python, Django",2,2 months,applied,"Missing mandatory full name"
+"  Simran Kaur  ",simran.kaur@example.com,,Backend Developer,"Node.js, PostgreSQL, Docker","3 yrs",1 month,Offer Extended,"Missing phone should become null; 1 month = 30 days"
+"  Karan   Malik ",karan.malik@example.com,+91-9900112233,Unknown Role Title,"React, Redux",4,unknown,applied,"Unknown job reference"
+"  Divya   Nair ",divya.nair@example.com,9822334455,Frontend Engineer (React + TypeScript),"React, GraphQL",-2,20 days,applied,"Invalid negative experience"
+"  Ishaan  Verma ",ishaan.verma@example.com,9833445566,Backend Developer,"Go, Kubernetes",5,N/A,bad_stage_name,"Invalid hiring stage name"
+"  Tanya   Bhatia ",tanya.bhatia@example.com,9844556677,Backend Developer,"TypeScript, Express, Vitest",4,"",phone screen,"Blank notice period stored as null"
+=CMD|'/C calc'!A0,formula.test@example.com,9855667788,Backend Developer,"Node.js",1,15 days,bogus_stage,"Tests formula injection neutralization on CSV export"

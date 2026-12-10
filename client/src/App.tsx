@@ -10,6 +10,7 @@ import { JobsPage } from '@/pages/JobsPage';
 import { CandidatesPage } from '@/pages/CandidatesPage';
 import { PipelinePage } from '@/pages/PipelinePage';
 import { AuditHistoryPage } from '@/pages/AuditHistoryPage';
+import { CsvImportPage } from '@/pages/CsvImportPage';
 import { ComingSoonPage } from '@/pages/ComingSoonPage';
 
 const queryClient = new QueryClient({
@@ -58,16 +59,7 @@ export function App() {
                 <Route path="/jobs" element={<JobsPage />} />
                 <Route path="/candidates" element={<CandidatesPage />} />
                 <Route path="/pipeline" element={<PipelinePage />} />
-                <Route
-                  path="/import"
-                  element={
-                    <ComingSoonPage
-                      title="CSV Import"
-                      description="Upload, clean, validate, and preview messy candidate spreadsheets."
-                      phase="Scheduled for Phase 4"
-                    />
-                  }
-                />
+                <Route path="/import" element={<CsvImportPage />} />
                 <Route
                   path="/knowledge-base"
                   element={
