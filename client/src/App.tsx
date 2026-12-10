@@ -12,7 +12,7 @@ import { PipelinePage } from '@/pages/PipelinePage';
 import { AuditHistoryPage } from '@/pages/AuditHistoryPage';
 import { CsvImportPage } from '@/pages/CsvImportPage';
 import { KnowledgeBasePage } from '@/pages/KnowledgeBasePage';
-import { ComingSoonPage } from '@/pages/ComingSoonPage';
+import { AssistantPage } from '@/pages/AssistantPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -62,16 +62,7 @@ export function App() {
                 <Route path="/pipeline" element={<PipelinePage />} />
                 <Route path="/import" element={<CsvImportPage />} />
                 <Route path="/knowledge-base" element={<KnowledgeBasePage />} />
-                <Route
-                  path="/assistant"
-                  element={
-                    <ComingSoonPage
-                      title="AI Assistant"
-                      description="Ask grounded questions and approve safe candidate updates."
-                      phase="Scheduled for Phases 6–7"
-                    />
-                  }
-                />
+                <Route path="/assistant" element={<AssistantPage />} />
                 <Route path="/audit" element={<AuditHistoryPage />} />
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />
