@@ -10,7 +10,8 @@
     "start": "node dist/server.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "seed": "tsx src/scripts/seed.ts"
+    "seed": "tsx src/scripts/seed.ts",
+    "eval:live": "tsx src/scripts/evalAi.ts"
   },
   "dependencies": {
     "@recruitflow/shared": "*",
